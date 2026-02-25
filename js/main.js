@@ -248,152 +248,7 @@ var teamSwiper = new Swiper(".teamSwiper", {
 });
 // aos
  AOS.init();
-//  contact
-$(function () {
 
-    const regname = /^[A-Za-z ]{2,}$/
-    const regemail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-    const regplace = /^[A-Za-z\s,-]{3,50}$/
-    const regcontact = /^[6-9]\d{9}$/
-    const regmessage = /^[A-Za-z0-9\s.,!?'"()-]{10,300}$/
-
-
-
-    $("#firstCheck").hide();
-    $("#emailCheck").hide();
-    $("#placeCheck").hide();
-    $("#contactCheck").hide();
-    $("#messageCheck").hide();
-
-    let first_no_err = true;
-    let email_no_err = true;
-    let place_no_err = true;
-    let contact_no_err = true;
-    let message_no_err = true;
-
-    // first name
-    $("#f_name").on('keyup', NameChecker)
-
-    function NameChecker() {
-        let data = $('#f_name').val();
-        console.log("f_name", data);
-        if (data.length < 1) {
-            $("#firstCheck").show();
-            $("#firstCheck").html("* required field");
-            first_no_err = false;
-        }
-        else if (!regname.test(data)) {
-            $("#firstCheck").show();
-            $("#firstCheck").html("* please enter atleast 4 letter");
-            first_no_err = false;
-        }
-        else {
-            $("#firstCheck").hide();
-            first_no_err = true;
-        }
-    }
-
-    // email
-    $("#email").on('keyup', emailChecker)
-
-    function emailChecker() {
-        let data2 = $('#email').val();
-        console.log("email", data2);
-        if (data2.length < 1) {
-            $("#emailCheck").show();
-            $("#emailCheck").html("* required field");
-            email_no_err = false;
-        }
-        else if (!regemail.test(data2)) {
-            $("#emailCheck").show();
-            $("#emailCheck").html("* not valid");
-            email_no_err = false;
-        }
-        else {
-            $("#emailCheck").hide();
-            email_no_err = true;
-        }
-    }
-
-    // place
-    $("#place").on('keyup', placeChecker)
-
-    function placeChecker() {
-        let data3 = $('#place').val();
-        console.log("place", data3);
-        if (data3.length < 1) {
-            $("#placeCheck").show();
-            $("#placeCheck").html("* required field");
-            place_no_err = false;
-        }
-        else if (!regplace.test(data3)) {
-            $("#placeCheck").show();
-            $("#placeCheck").html("* not valid");
-            place_no_err = false;
-        }
-        else {
-            $("#placeCheck").hide();
-            place_no_err = true;
-        }
-    }
-
-    // contact
-    $("#contact").on('keyup', contactChecker)
-
-    function contactChecker() {
-        let data5 = $('#contact').val();
-        console.log("contact", data5);
-        if (data5.length < 1) {
-            $("#contactCheck").show();
-            $("#contactCheck").html("* enter 10 digit");
-            contact_no_err = false;
-        }
-        else if (!regcontact.test(data5)) {
-            $("#contactCheck").show();
-            $("#contactCheck").html("* enter  10 digit");
-            contact_no_err = false;
-        }
-        else {
-            $("#contactCheck").hide();
-            contact_no_err = true;
-        }
-    }
-    // message
-    $("#message").on('keyup', messageChecker)
-
-    function messageChecker() {
-        let data4 = $('#message').val();
-        console.log("message", data4);
-        if (data4.length < 1) {
-            $("#messageCheck").show();
-            $("#messageCheck").html("* required field");
-            message_no_err = false;
-        }
-        else if (!regmessage.test(data4)) {
-            $("#messageCheck").show();
-            $("#messageCheck").html("* not valid");
-            message_no_err = false;
-        }
-        else {
-            $("#messageCheck").hide();
-            message_no_err = true;
-        }
-    }
-
-    $("#rForm").submit(function () {
-        NameChecker();
-        emailChecker();
-        placeChecker();
-        contactChecker();
-        messageChecker();
-        if (first_no_err == true && email_no_err == true && place_no_err == true && contact_no_err == true && message_no_err == true) {
-            return true;
-        }
-        else {
-            return false;
-        }
-    })
-});
 // sticky navbar
 $(document).ready(function () {
     var navbar = $('.sticky-navbar');
@@ -406,4 +261,111 @@ $(document).ready(function () {
             navbar.removeClass('sticky');
         }
     });
+});
+//  contact
+
+$(function () {
+
+    const regname = /^[A-Za-z ]{4,}$/;
+    const regemail = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const regplace = /^[A-Za-z\s,-]{3,50}$/;
+    const regcontact = /^[6-9]\d{9}$/;
+    const regmessage = /^[A-Za-z0-9\s.,!?'"()-]{10,300}$/;
+
+    $(".error").hide();
+
+    let first_no_err = true;
+    let email_no_err = true;
+    let place_no_err = true;
+    let contact_no_err = true;
+    let message_no_err = true;
+
+    // Name
+    $("#f_name").on('keyup', function () {
+        let data = $(this).val();
+        if (data === "") {
+            $("#firstCheck").show().html("* Required field");
+            first_no_err = false;
+        } else if (!regname.test(data)) {
+            $("#firstCheck").show().html("* Minimum 4 letters");
+            first_no_err = false;
+        } else {
+            $("#firstCheck").hide();
+            first_no_err = true;
+        }
+    });
+
+    // Email
+    $("#email").on('keyup', function () {
+        let data = $(this).val();
+        if (data === "") {
+            $("#emailCheck").show().html("* Required field");
+            email_no_err = false;
+        } else if (!regemail.test(data)) {
+            $("#emailCheck").show().html("* Invalid email");
+            email_no_err = false;
+        } else {
+            $("#emailCheck").hide();
+            email_no_err = true;
+        }
+    });
+
+    // Place
+    $("#place").on('keyup', function () {
+        let data = $(this).val();
+        if (data === "") {
+            $("#placeCheck").show().html("* Required field");
+            place_no_err = false;
+        } else if (!regplace.test(data)) {
+            $("#placeCheck").show().html("* Invalid place");
+            place_no_err = false;
+        } else {
+            $("#placeCheck").hide();
+            place_no_err = true;
+        }
+    });
+
+    // Contact
+    $("#contact").on('keyup', function () {
+        let data = $(this).val();
+        if (!regcontact.test(data)) {
+            $("#contactCheck").show().html("* Enter valid 10 digit number");
+            contact_no_err = false;
+        } else {
+            $("#contactCheck").hide();
+            contact_no_err = true;
+        }
+    });
+
+    // Message
+    $("#message").on('keyup', function () {
+        let data = $(this).val();
+        if (data === "") {
+            $("#messageCheck").show().html("* Required field");
+            message_no_err = false;
+        } else if (!regmessage.test(data)) {
+            $("#messageCheck").show().html("* Minimum 10 characters");
+            message_no_err = false;
+        } else {
+            $("#messageCheck").hide();
+            message_no_err = true;
+        }
+    });
+
+    // Submit
+    $("#rForm").on("submit", function (e) {
+
+        e.preventDefault(); 
+
+        $("#f_name").keyup();
+        $("#email").keyup();
+        $("#place").keyup();
+        $("#contact").keyup();
+        $("#message").keyup();
+
+        if (first_no_err && email_no_err && place_no_err && contact_no_err && message_no_err) {
+            this.submit(); 
+        }
+    });
+
 });
